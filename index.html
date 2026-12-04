@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Felix Ames — Did The Rain Stop?</title>
+  <title>Felix Ames — Did The Rain Stop? Tour</title>
 
   <!-- Open Graph / link preview tags (Instagram, iMessage, Facebook, etc.) -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Felix Ames — Did The Rain Stop?">
-  <meta property="og:description" content="Vinyl preorder. Limited pressing, signed by Felix.">
-  <meta property="og:image" content="https://www.reunionrecords.store/mockup-social.png">
+  <meta property="og:title" content="Felix Ames — Did The Rain Stop? Tour">
+  <meta property="og:description" content="Live in the U.S., April 2027, with special guest Giovanna. Dates, tickets &amp; signed vinyl.">
+  <meta property="og:image" content="https://www.reunionrecords.store/tour-flyer.jpg">
   <meta property="og:url" content="https://www.reunionrecords.store/">
 
   <!-- Twitter/X card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Felix Ames — Did The Rain Stop?">
-  <meta name="twitter:description" content="Vinyl preorder. Limited pressing, signed by Felix.">
-  <meta name="twitter:image" content="https://www.reunionrecords.store/mockup-social.png">
+  <meta name="twitter:title" content="Felix Ames — Did The Rain Stop? Tour">
+  <meta name="twitter:description" content="Live in the U.S., April 2027, with special guest Giovanna. Dates, tickets &amp; signed vinyl.">
+  <meta name="twitter:image" content="https://www.reunionrecords.store/tour-flyer.jpg">
 
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,700;1,300;1,700&family=Barlow+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
   <style>
@@ -380,6 +380,50 @@
       margin-bottom: 40px;
       text-align: center;
     }
+    #panel-tour .tour-guest { font-weight: 400; }
+    .tour-pitch {
+      font-size: 19px;
+      font-style: italic;
+      letter-spacing: 0.04em;
+      color: var(--bone);
+      margin-bottom: 36px;
+      text-align: center;
+    }
+    #panel-tour .tour-pitch { font-weight: 400; }
+
+    .tour-hero {
+      display: block;
+      width: 100%;
+      max-width: 660px;
+      height: auto;
+      margin-bottom: 28px;
+    }
+
+    .tour-row { transition: background 0.2s; }
+    .tour-row:hover { background: rgba(0, 0, 0, 0.04); }
+
+    .tour-btn.soon {
+      background: transparent;
+      color: #000;
+      border: 1px solid #000;
+    }
+    .tour-btn.soon:hover { background: #000; color: var(--bone); opacity: 1; }
+
+    .tour-shop { margin: 44px 0 36px; text-align: center; }
+    .tour-shop-link {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--bone);
+      text-decoration: none;
+      border-bottom: 0.5px solid var(--bone-dim);
+      padding-bottom: 4px;
+    }
+    .tour-shop-link:hover { border-bottom-color: var(--bone); }
+
+    .tour-flyer-link { display: block; width: 100%; max-width: 440px; margin: 0 auto 20px; }
+    .tour-flyer { display: block; width: 100%; height: auto; }
     #panel-tour .artist-name { color: rgba(240, 234, 224, 0.85); }
     #panel-tour .future-label { color: rgba(240, 234, 224, 0.85); }
     #panel-tour .consent-note { color: rgba(240, 234, 224, 0.75); }
@@ -582,13 +626,16 @@
         <div class="artist-name">Felix Ames</div>
         <h1 class="album-title">Did The Rain Stop? Tour</h1>
         <p class="tour-guest">with special guest GIOVANNA</p>
+        <p class="tour-pitch">An intimate night of healing with Felix Ames</p>
 
         <div class="rule"></div>
 
+        <img class="tour-hero" src="live-photo.jpg" alt="Felix Ames performing live" width="1600" height="1068">
+
         <div class="tour-list" id="tourList"></div>
 
-        <div class="future-drops">
-          <div class="future-label">Get tour alerts &amp; new dates near you</div>
+        <div class="future-drops" id="tourSignup">
+          <div class="future-label">Be first to hear about new dates &amp; ticket drops</div>
           <form class="form" id="tourForm">
             <input class="text-input" type="email" id="tourEmailInput" placeholder="Your email" required autocomplete="email" />
             <input class="text-input" type="tel" id="tourPhoneInput" placeholder="Phone (optional)" autocomplete="tel" />
@@ -603,6 +650,14 @@
             <div class="status-msg" id="tourStatusMsg"></div>
           </form>
         </div>
+
+        <div class="tour-shop">
+          <a href="#merch" class="tour-shop-link" id="shopLink">Shop the signed, numbered vinyl &rarr;</a>
+        </div>
+
+        <a class="tour-flyer-link" href="tour-flyer.jpg" target="_blank" rel="noopener">
+          <img class="tour-flyer" src="tour-flyer.jpg" alt="Felix Ames — Did The Rain Stop? Tour poster" loading="lazy" width="1300" height="1733">
+        </a>
       </div><!-- /panel-tour -->
 
     </div>
@@ -635,10 +690,10 @@
     const TOUR_DATES = [
       // Add each show's ticket link as url: 'https://...' — until then the button reads "Soon".
       { date: '2027-04-01', city: 'New York, NY',      venue: "Baby's All Right",                 url: '' },
-      { date: '2027-04-02', city: 'Philadelphia, PA',  venue: 'The Loft – City Winery',           url: '' },
+      { date: '2027-04-02', city: 'Philadelphia, PA',  venue: 'The Loft at City Winery',             url: '' },
       { date: '2027-04-03', city: 'Washington, DC',    venue: 'Pearl Street Warehouse',           url: '' },
       { date: '2027-04-07', city: 'Durham, NC',        venue: 'Stancyzks',                        url: '' },
-      { date: '2027-04-11', city: 'Atlanta, GA',       venue: 'Purgatory @ Masquerade',           url: '' },
+      { date: '2027-04-11', city: 'Atlanta, GA',       venue: 'Purgatory at The Masquerade',        url: '' },
       { date: '2027-04-15', city: 'Chicago, IL',       venue: 'Schubas',                         url: '' },
       { date: '2027-04-24', city: 'Los Angeles, CA',   venue: 'Peppermint Club',                 url: '' },
     ];
@@ -672,6 +727,10 @@
       document.querySelectorAll('.tab').forEach((b) =>
         b.addEventListener('click', () => showTab(b.dataset.tab))
       );
+      document.getElementById('shopLink').addEventListener('click', (e) => {
+        e.preventDefault();
+        showTab('merch');
+      });
       renderTour();
 
       if (DROP_LIVE) {
@@ -795,8 +854,15 @@
           btn.target = '_blank';
           btn.rel    = 'noopener noreferrer';
         } else if (!soldOut) {
-          btn.className = 'tour-btn off';
-          btn.textContent = 'Soon';
+          // No ticket link yet: button takes fans to the alerts form instead
+          btn.className = 'tour-btn soon';
+          btn.textContent = 'Notify Me';
+          btn.href = '#tourSignup';
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('tourSignup').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => document.getElementById('tourEmailInput').focus({ preventScroll: true }), 450);
+          });
         }
 
         row.append(date, info, btn);
