@@ -284,9 +284,15 @@
 
     .buy-status.error { color: rgba(200, 160, 130, 0.8); }
 
+    .shopify-buy-wrap, .shopify-buy-wrap .shopify-buy__product, .shopify-buy-wrap .shopify-buy__layout-vertical {
+      max-width: 520px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+
     .shopify-buy-wrap {
       width: 100%;
-      max-width: 660px;
+      max-width: 560px;
       margin-bottom: 44px;
     }
 
@@ -364,6 +370,16 @@
     .tab:hover { color: var(--bone); }
 
     /* Tour page: brighter small text so it reads clearly */
+    #panel-tour .album-title { margin-bottom: 16px; }
+    .tour-guest {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 15px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--bone);
+      margin-bottom: 40px;
+      text-align: center;
+    }
     #panel-tour .artist-name { color: rgba(240, 234, 224, 0.85); }
     #panel-tour .future-label { color: rgba(240, 234, 224, 0.85); }
     #panel-tour .consent-note { color: rgba(240, 234, 224, 0.75); }
@@ -565,6 +581,7 @@
       <div class="panel" id="panel-tour" role="tabpanel">
         <div class="artist-name">Felix Ames</div>
         <h1 class="album-title">Did The Rain Stop? Tour</h1>
+        <p class="tour-guest">with special guest GIOVANNA</p>
 
         <div class="rule"></div>
 
@@ -818,6 +835,7 @@
             moneyFormat: '%24%7B%7Bamount%7D%7D',
             options: {
               product: {
+                width: '100%',
                 contents: {
                   img: true,
                   title: true,
@@ -831,6 +849,8 @@
                   product: {
                     'text-align': 'center',
                     'background-color': 'transparent',
+                    'max-width': '100%',
+                    'width': '100%',
                     '@media (min-width: 601px)': {
                       'max-width': '100%',
                       'margin-left': '0',
