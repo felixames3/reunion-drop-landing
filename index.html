@@ -18,7 +18,10 @@
   <meta name="twitter:description" content="Live in the U.S., April 2027, with special guest Giovanna. Dates, tickets &amp; signed vinyl.">
   <meta name="twitter:image" content="https://www.reunionrecords.store/tour-flyer.jpg">
 
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,700;1,300;1,700&family=Barlow+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Barlow+Condensed:wght@300;400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -333,198 +336,359 @@
     }
 
     /* ---- TABS ---- */
-    .tabs {
-      display: flex;
-      gap: 36px;
-      justify-content: center;
-      margin-bottom: 44px;
-    }
+    .tabs { display: flex; gap: 36px; justify-content: center; margin-bottom: 44px; }
 
     .tab {
       background: none;
       border: none;
-      border-bottom: 0.5px solid transparent;
+      border-bottom: 1px solid transparent;
       padding: 6px 2px;
       font-family: 'Barlow Condensed', sans-serif;
-      font-size: 11px;
-      font-weight: 400;
+      font-size: 12px;
+      font-weight: 700;
       letter-spacing: 0.4em;
       text-transform: uppercase;
-      color: var(--bone-faint);
+      color: rgba(240, 234, 224, 0.6);
       cursor: pointer;
       transition: color 0.25s, border-color 0.25s;
     }
-
-    .tab:hover { color: var(--bone-dim); }
+    .tab:hover { color: var(--bone); }
     .tab.active { color: var(--bone); border-bottom-color: var(--bone-dim); }
+
+    .top-mark { font-weight: 700; color: rgba(240, 234, 224, 0.85); }
 
     .panel { width: 100%; display: flex; flex-direction: column; align-items: center; }
     .panel[hidden] { display: none; }
 
-    /* Tour page: everything bold */
-    #panel-tour, #panel-tour * { font-weight: 700; }
+    body { transition: background-color 0.4s; }
 
-    /* Shared header (top mark + tabs): bold and easier to read */
-    .top-mark { font-weight: 700; color: rgba(240, 234, 224, 0.85); }
-    .tab { font-weight: 700; color: rgba(240, 234, 224, 0.6); }
-    .tab:hover { color: var(--bone); }
+    /* =========================================================
+       TOUR THEME — the page becomes the poster:
+       cream paper, letterpress red, dark brown ink.
+    ========================================================= */
+    body.theme-tour {
+      --paper: #ebe2d0;
+      --paper-light: #f5efe2;
+      --ink: #3b2a1a;
+      --red: #b8402f;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    body.theme-tour .bg { display: none; }
+    body.theme-tour .grain { opacity: 0.30; mix-blend-mode: multiply; }
+    body.theme-tour .top-mark {
+      color: var(--ink);
+      background: linear-gradient(to bottom, var(--paper) 60%, rgba(235, 226, 208, 0));
+    }
+    body.theme-tour .tab { color: rgba(59, 42, 26, 0.55); }
+    body.theme-tour .tab:hover { color: var(--ink); }
+    body.theme-tour .tab.active { color: var(--ink); border-bottom-color: var(--red); }
+    body.theme-tour .bottom-mark {
+      color: rgba(59, 42, 26, 0.5);
+      background: linear-gradient(to top, var(--paper) 60%, rgba(235, 226, 208, 0));
+    }
 
-    /* Tour page: brighter small text so it reads clearly */
-    #panel-tour .album-title { margin-bottom: 16px; }
-    .tour-guest {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 15px;
-      letter-spacing: 0.32em;
+    /* ---- Poster headline ---- */
+    .poster-title { width: 100%; margin: 0 0 6px; font-weight: normal; }
+    .pt-line {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Abril Fatface', 'Playfair Display', serif;
+      font-size: clamp(72px, 21vw, 150px);
+      line-height: 0.95;
+      color: var(--red);
       text-transform: uppercase;
-      color: var(--bone);
-      margin-bottom: 40px;
-      text-align: center;
     }
-    #panel-tour .tour-guest { font-weight: 400; }
-    .tour-pitch {
-      font-size: 19px;
-      font-style: italic;
-      letter-spacing: 0.04em;
-      color: var(--bone);
-      margin-bottom: 36px;
-      text-align: center;
-    }
-    #panel-tour .tour-pitch { font-weight: 400; }
-
-    .tour-hero {
+    .pt-sub {
       display: block;
-      width: 100%;
-      max-width: 660px;
-      height: auto;
-      margin-bottom: 28px;
+      text-align: center;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: clamp(12px, 3.1vw, 19px);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 10px 0 8px;
     }
+    .pt-sub i { color: var(--red); font-style: normal; padding: 0 0.5em; }
 
-    .tour-row { transition: background 0.2s; }
-    .tour-row:hover { background: rgba(0, 0, 0, 0.04); }
-
-    .tour-btn.soon {
-      background: transparent;
-      color: #000;
-      border: 1px solid #000;
-    }
-    .tour-btn.soon:hover { background: #000; color: var(--bone); opacity: 1; }
-
-    .tour-shop { margin: 44px 0 36px; text-align: center; }
-    .tour-shop-link {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 13px;
+    .tour-guest {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 500;
+      font-size: 15px;
       letter-spacing: 0.3em;
       text-transform: uppercase;
-      color: var(--bone);
-      text-decoration: none;
-      border-bottom: 0.5px solid var(--bone-dim);
-      padding-bottom: 4px;
+      color: var(--ink);
+      text-align: center;
+      margin: 26px 0 8px;
     }
-    .tour-shop-link:hover { border-bottom-color: var(--bone); }
+    .tour-guest a { color: var(--red); text-decoration: none; border-bottom: 1px solid var(--red); }
 
-    .tour-flyer-link { display: block; width: 100%; max-width: 440px; margin: 0 auto 20px; }
-    .tour-flyer { display: block; width: 100%; height: auto; }
-    #panel-tour .artist-name { color: rgba(240, 234, 224, 0.85); }
-    #panel-tour .future-label { color: rgba(240, 234, 224, 0.85); }
-    #panel-tour .consent-note { color: rgba(240, 234, 224, 0.75); }
-    #panel-tour .text-input::placeholder { color: rgba(240, 234, 224, 0.65); }
-    #panel-tour .status-msg { color: var(--bone); }
+    .tour-pitch {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--ink);
+      text-align: center;
+      margin-bottom: 22px;
+    }
 
-    /* ---- TOUR ---- */
+    .tour-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 28px;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+    .share-btn {
+      background: none;
+      border: 1px solid var(--red);
+      color: var(--red);
+      padding: 7px 16px;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .share-btn:hover { background: var(--red); color: var(--paper); }
+
+    /* ---- Photo: toned to the poster's sepia, framed in ink ---- */
+    .tour-photo {
+      position: relative;
+      width: 100%;
+      max-width: 660px;
+      border: 3px solid var(--ink);
+      margin-bottom: 30px;
+      overflow: hidden;
+      background: #2a1d12;
+    }
+    .tour-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: grayscale(1) sepia(0.8) contrast(1) brightness(1.3);
+    }
+    .tour-photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(40, 24, 10, 0.55) 0.9px, transparent 1.1px);
+      background-size: 4px 4px;
+      mix-blend-mode: multiply;
+      opacity: 0.3;
+    }
+
+    /* ---- Date sheet ---- */
     .tour-list {
       width: 100%;
       max-width: 660px;
-      margin-bottom: 44px;
-      background: var(--bone);
-      padding: 6px 26px;
+      margin-bottom: 40px;
+      background: var(--paper-light);
+      border: 3px solid var(--ink);
+      padding: 4px 26px;
     }
-
     .tour-row {
       display: grid;
-      grid-template-columns: 78px 1fr auto;
+      grid-template-columns: 92px minmax(0, 1fr) auto;
       align-items: center;
       gap: 18px;
-      padding: 22px 0;
-      border-bottom: 0.5px solid rgba(0, 0, 0, 0.25);
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(59, 42, 26, 0.3);
       text-align: left;
     }
+    .tour-row:last-child { border-bottom: none; }
 
     .tour-date {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 300;
-      letter-spacing: 0.25em;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 26px;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      color: var(--red);
       text-transform: uppercase;
-      color: #000;
-      line-height: 1.5;
+      white-space: nowrap;
     }
-
-    .tour-date .day {
-      display: block;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 30px;
-      letter-spacing: 0.02em;
-      color: #000;
-    }
-
-    .tour-date .mon { font-size: 12px; }
-
     .tour-city {
-      font-size: 24px;
-      font-weight: 400;
-      letter-spacing: 0.03em;
-      color: #000;
-      line-height: 1.2;
-    }
-
-    .tour-venue {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 16px;
-      font-weight: 400;
-      letter-spacing: 0.16em;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 30px;
+      line-height: 1.05;
+      letter-spacing: 0.01em;
+      color: var(--ink);
       text-transform: uppercase;
-      color: #000;
-      margin-top: 6px;
     }
+    .tour-venue {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 500;
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-top: 5px;
+    }
+    .tour-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+      margin-top: 8px;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 500;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(59, 42, 26, 0.7);
+    }
+    .tour-details a, .tour-details button {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      color: var(--red);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(184, 64, 47, 0.5);
+      cursor: pointer;
+    }
+    .tour-details a:hover, .tour-details button:hover { border-bottom-color: var(--red); }
 
     .tour-btn {
       display: inline-block;
       text-decoration: none;
       text-align: center;
       white-space: nowrap;
-      background: #000;
-      border: 0.5px solid #000;
-      padding: 12px 22px;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 11px;
-      font-weight: 400;
-      letter-spacing: 0.3em;
+      background: var(--red);
+      border: 2px solid var(--red);
+      padding: 12px 24px;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--bone);
-      transition: opacity 0.25s;
+      color: var(--paper-light);
+      transition: background 0.2s, color 0.2s;
     }
-
-    .tour-btn:hover { opacity: 0.85; }
-
+    .tour-btn:hover { background: var(--ink); border-color: var(--ink); }
+    .tour-btn.soon { background: transparent; color: var(--red); }
+    .tour-btn.soon:hover { background: var(--red); border-color: var(--red); color: var(--paper-light); }
     .tour-btn.off {
       background: transparent;
-      color: rgba(0, 0, 0, 0.6);
-      border-color: rgba(0, 0, 0, 0.4);
+      color: rgba(59, 42, 26, 0.5);
+      border-color: rgba(59, 42, 26, 0.35);
       pointer-events: none;
     }
 
     .tour-empty {
-      font-size: 16px;
-      font-weight: 300;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
       font-style: italic;
-      letter-spacing: 0.04em;
-      color: #000;
-      padding: 34px 0;
+      color: var(--ink);
+      padding: 30px 0;
       text-align: center;
     }
 
-    @media (max-width: 480px) {
-      .tour-row { grid-template-columns: 56px 1fr; row-gap: 14px; }
-      .tour-row .tour-btn { grid-column: 1 / -1; }
+    /* ---- Signup (on paper) ---- */
+    body.theme-tour .future-drops { border-top: 3px double rgba(59, 42, 26, 0.45); padding-top: 36px; }
+    body.theme-tour .future-label {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.18em;
+      color: var(--ink);
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    body.theme-tour .text-input {
+      background: rgba(255, 255, 255, 0.55);
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+    }
+    body.theme-tour .text-input:focus { background: #fff; border-color: var(--red); }
+    body.theme-tour .text-input::placeholder { color: rgba(59, 42, 26, 0.6); }
+    body.theme-tour .submit-btn {
+      background: var(--red);
+      border: 2px solid var(--red);
+      color: var(--paper-light);
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.25em;
+    }
+    body.theme-tour .submit-btn:hover { background: var(--ink); border-color: var(--ink); }
+    body.theme-tour .consent-note {
+      color: rgba(59, 42, 26, 0.75);
+      font-size: 12px;
+      font-style: italic;
+      line-height: 1.6;
+      margin-top: 0;
+    }
+    body.theme-tour .status-msg { color: var(--ink); font-size: 15px; }
+    body.theme-tour .status-msg.error { color: var(--red); }
+
+    /* ---- Shop + listen + footer ---- */
+    .tour-shop { margin: 46px 0 0; text-align: center; }
+    .tour-shop-link {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 2px solid var(--red);
+      padding-bottom: 4px;
+    }
+    .tour-shop-link:hover { color: var(--red); }
+
+    .tour-listen { width: 100%; max-width: 660px; margin-top: 40px; text-align: center; }
+    .tour-listen iframe { width: 100%; border: 0; border-radius: 12px; }
+    .tour-listen .tour-btn { display: inline-block; }
+
+    .site-foot {
+      width: 100%;
+      margin-top: 56px;
+      padding: 22px 0 80px;
+      border-top: 1px solid rgba(59, 42, 26, 0.3);
+      text-align: center;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 500;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(59, 42, 26, 0.75);
+    }
+    .site-foot .links { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center; margin-bottom: 12px; }
+    .site-foot a { color: var(--ink); text-decoration: none; border-bottom: 1px solid rgba(59, 42, 26, 0.4); }
+    .site-foot a:hover { color: var(--red); border-bottom-color: var(--red); }
+
+    /* ---- Fade-in ---- */
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    #panel-tour.fade > * { animation: rise 0.7s ease both; }
+    #panel-tour.fade > *:nth-child(2) { animation-delay: 0.08s; }
+    #panel-tour.fade > *:nth-child(3) { animation-delay: 0.16s; }
+    #panel-tour.fade > *:nth-child(4) { animation-delay: 0.24s; }
+    #panel-tour.fade > *:nth-child(5) { animation-delay: 0.32s; }
+    #panel-tour.fade > *:nth-child(6) { animation-delay: 0.40s; }
+    @media (prefers-reduced-motion: reduce) { #panel-tour.fade > * { animation: none; } }
+
+    @media (max-width: 580px) {
+      .tour-list { padding: 2px 16px; }
+      .tour-row { grid-template-columns: 1fr; gap: 10px; padding: 18px 0; }
+      .tour-date { font-size: 22px; }
+      .tour-city { font-size: 27px; }
+      .tour-row .tour-btn { width: 100%; }
     }
 
     /* ---- MOBILE ---- */
@@ -534,7 +698,7 @@
     }
   </style>
 </head>
-<body>
+<body class="theme-tour">
 
   <div class="bg"></div>
   <div class="grain"></div>
@@ -622,15 +786,24 @@
       </div><!-- /panel-merch -->
 
       <!-- ================= TOUR TAB ================= -->
-      <div class="panel" id="panel-tour" role="tabpanel">
-        <div class="artist-name">Felix Ames</div>
-        <h1 class="album-title">Did The Rain Stop? Tour</h1>
-        <p class="tour-guest">with special guest GIOVANNA</p>
+      <div class="panel fade" id="panel-tour" role="tabpanel">
+        <h1 class="poster-title" aria-label="Felix Ames — Did The Rain Stop? Tour — Live in the U.S.">
+          <span class="pt-line" aria-hidden="true"><span>F</span><span>E</span><span>L</span><span>I</span><span>X</span></span>
+          <span class="pt-sub">Did The Rain Stop? Tour<i>&#9733;</i>Live in the U.S.</span>
+          <span class="pt-line" aria-hidden="true"><span>A</span><span>M</span><span>E</span><span>S</span></span>
+        </h1>
+
+        <p class="tour-guest">with special guest <span id="guestName">GIOVANNA</span></p>
         <p class="tour-pitch">An intimate night of healing with Felix Ames</p>
 
-        <div class="rule"></div>
+        <div class="tour-meta-row">
+          <span id="tourCountdown"></span>
+          <button class="share-btn" id="shareBtn" type="button">Share</button>
+        </div>
 
-        <img class="tour-hero" src="live-photo.jpg" alt="Felix Ames performing live" width="1600" height="1068">
+        <div class="tour-photo">
+          <img src="live-photo.jpg" alt="Felix Ames performing live" width="1600" height="1068">
+        </div>
 
         <div class="tour-list" id="tourList"></div>
 
@@ -641,8 +814,8 @@
             <input class="text-input" type="tel" id="tourPhoneInput" placeholder="Phone (optional)" autocomplete="tel" />
             <input class="text-input" type="text" id="tourZipInput" placeholder="Zip code" inputmode="numeric" autocomplete="postal-code" maxlength="10" required />
             <p class="consent-note">
-              By adding your number you agree to receive<br>
-              texts about tour dates. Reply STOP to opt out.
+              By adding your number you agree to receive texts from Felix Ames<br>
+              about tour dates. Msg &amp; data rates may apply. Reply STOP to opt out.
             </p>
             <button class="submit-btn" type="submit" id="tourSubmitBtn" data-label="Notify Me">
               Notify Me
@@ -651,13 +824,16 @@
           </form>
         </div>
 
+        <div class="tour-listen" id="tourListen" hidden></div>
+
         <div class="tour-shop">
           <a href="#merch" class="tour-shop-link" id="shopLink">Shop the signed, numbered vinyl &rarr;</a>
         </div>
 
-        <a class="tour-flyer-link" href="tour-flyer.jpg" target="_blank" rel="noopener">
-          <img class="tour-flyer" src="tour-flyer.jpg" alt="Felix Ames — Did The Rain Stop? Tour poster" loading="lazy" width="1300" height="1733">
-        </a>
+        <footer class="site-foot">
+          <div class="links" id="footLinks"></div>
+          <div>&copy; Reunion Records</div>
+        </footer>
       </div><!-- /panel-tour -->
 
     </div>
@@ -684,18 +860,29 @@
     //   date:   'YYYY-MM-DD'
     //   city:   'Los Angeles, CA'
     //   venue:  'The Echo'
+    //   label:  optional short name shown big (defaults to city)
+    //   doors / show / age: optional, e.g. doors: '7:00 PM', show: '8:00 PM', age: 'All Ages'
     //   url:    ticket link (opens in a new tab)
     //   status: optional — 'sold-out' disables the button
     // Past dates hide automatically.
     const TOUR_DATES = [
       // Add each show's ticket link as url: 'https://...' — until then the button reads "Soon".
-      { date: '2027-04-01', city: 'New York, NY',      venue: "Baby's All Right",                 url: '' },
-      { date: '2027-04-02', city: 'Philadelphia, PA',  venue: 'The Loft at City Winery',             url: '' },
-      { date: '2027-04-03', city: 'Washington, DC',    venue: 'Pearl Street Warehouse',           url: '' },
-      { date: '2027-04-07', city: 'Durham, NC',        venue: 'Stancyzks',                        url: '' },
-      { date: '2027-04-11', city: 'Atlanta, GA',       venue: 'Purgatory at The Masquerade',        url: '' },
-      { date: '2027-04-15', city: 'Chicago, IL',       venue: 'Schubas',                         url: '' },
-      { date: '2027-04-24', city: 'Los Angeles, CA',   venue: 'Peppermint Club',                 url: '' },
+      { date: '2027-04-01', city: 'New York, NY', label: 'New York', venue: "Baby's All Right",                 url: '' },
+      { date: '2027-04-02', city: 'Philadelphia, PA', label: 'Philadelphia', venue: 'The Loft at City Winery',             url: '' },
+      { date: '2027-04-03', city: 'Washington, DC', label: 'D.C.', venue: 'Pearl Street Warehouse',           url: '' },
+      { date: '2027-04-07', city: 'Durham, NC', label: 'Durham', venue: 'Stancyzks',                        url: '' },
+      { date: '2027-04-11', city: 'Atlanta, GA', label: 'Atlanta', venue: 'Purgatory at The Masquerade',        url: '' },
+      { date: '2027-04-15', city: 'Chicago, IL', label: 'Chicago', venue: 'Schubas',                         url: '' },
+      { date: '2027-04-24', city: 'Los Angeles, CA', label: 'L.A.', venue: 'Peppermint Club',                 url: '' },
+    ];
+
+    // ---- OPTIONAL EXTRAS (leave blank to hide) ----
+    const GIOVANNA_URL       = '';   // link on the special guest's name, e.g. her Instagram or Spotify
+    const LISTEN_EMBED_URL   = '';   // Spotify embed, e.g. 'https://open.spotify.com/embed/album/XXXX'
+    const LISTEN_URL         = '';   // or a plain "Listen now" link (used if no embed)
+    const CONTACT_EMAIL      = 'felix@reunionbyfelix.com';
+    const PRIVACY_URL        = '';   // link to a privacy policy / SMS terms for fans
+    const SOCIALS = [               // { label: 'Instagram', url: 'https://instagram.com/...' }
     ];
 
     // =========================================================
@@ -709,6 +896,7 @@
       // ---- Tabs ----
       function showTab(name) {
         if (name !== 'tour' && name !== 'merch') name = 'tour';
+        document.body.classList.toggle('theme-tour', name === 'tour');
         ['tour', 'merch'].forEach((t) => {
           document.getElementById('panel-' + t).hidden = (t !== name);
           const btn = document.getElementById('tabBtn-' + t);
@@ -732,6 +920,7 @@
         showTab('merch');
       });
       renderTour();
+      renderExtras();
 
       if (DROP_LIVE) {
         document.getElementById('preDrop').style.display  = 'none';
@@ -812,15 +1001,55 @@
     }
 
     // ---- Tour list ----
-    function renderTour() {
-      const list  = document.getElementById('tourList');
+    function upcomingShows() {
       const today = new Date(); today.setHours(0, 0, 0, 0);
-      const shows = TOUR_DATES
+      return TOUR_DATES
         .map((s) => ({ ...s, d: new Date(s.date + 'T12:00:00') }))
         .filter((s) => !isNaN(s.d) && s.d >= today)
         .sort((a, b) => a.d - b.d);
+    }
 
+    function icsEscape(t) { return String(t).replace(/([,;\\])/g, '\\$1').replace(/\n/g, '\\n'); }
+
+    function downloadCalendar(s) {
+      const pad = (n) => String(n).padStart(2, '0');
+      const ymd = (d) => d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+      const next = new Date(s.d); next.setDate(next.getDate() + 1);
+      const now = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+      const lines = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Felix Ames//Tour//EN', 'BEGIN:VEVENT',
+        'UID:' + s.date + '-' + (s.label || s.city).replace(/\W/g, '') + '@felixames',
+        'DTSTAMP:' + now,
+        'DTSTART;VALUE=DATE:' + ymd(s.d),
+        'DTEND;VALUE=DATE:' + ymd(next),
+        'SUMMARY:' + icsEscape('Felix Ames — Did The Rain Stop? Tour'),
+        'LOCATION:' + icsEscape((s.venue ? s.venue + ', ' : '') + s.city),
+        'DESCRIPTION:' + icsEscape('With special guest Giovanna.' + (s.url ? ' Tickets: ' + s.url : '')),
+        'END:VEVENT', 'END:VCALENDAR'
+      ];
+      const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'felix-ames-' + (s.label || s.city).toLowerCase().replace(/\W+/g, '-') + '.ics';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+
+    function renderTour() {
+      const list  = document.getElementById('tourList');
+      const shows = upcomingShows();
       list.textContent = '';
+
+      // Countdown to the first show
+      const cd = document.getElementById('tourCountdown');
+      if (shows.length) {
+        const today = new Date(); today.setHours(0, 0, 0, 0);
+        const days = Math.round((shows[0].d - today) / 86400000);
+        const when = days === 0 ? 'Tonight' : days === 1 ? 'Tomorrow' : days + ' days';
+        cd.textContent = 'First show · ' + (shows[0].label || shows[0].city) + ' · ' + when;
+      } else {
+        cd.textContent = '';
+      }
 
       if (!shows.length) {
         const p = document.createElement('p');
@@ -839,13 +1068,25 @@
 
       shows.forEach((s) => {
         const row  = el('div', 'tour-row');
-        const date = el('div', 'tour-date');
-        date.appendChild(el('span', 'mon', s.d.toLocaleString('en-US', { month: 'short' })));
-        date.appendChild(el('span', 'day', String(s.d.getDate())));
+        const mon  = s.d.toLocaleString('en-US', { month: 'short' }).toUpperCase();
+        const date = el('div', 'tour-date', mon + '.' + s.d.getDate());
 
         const info = el('div');
-        info.appendChild(el('div', 'tour-city', s.city));
+        info.appendChild(el('div', 'tour-city', s.label || s.city));
         if (s.venue) info.appendChild(el('div', 'tour-venue', s.venue));
+
+        const details = el('div', 'tour-details');
+        const times = [s.doors && 'Doors ' + s.doors, s.show && 'Show ' + s.show, s.age].filter(Boolean).join(' · ');
+        if (times) details.appendChild(el('span', '', times));
+        const map = el('a', '', 'Map');
+        map.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((s.venue ? s.venue + ', ' : '') + s.city);
+        map.target = '_blank'; map.rel = 'noopener noreferrer';
+        details.appendChild(map);
+        const cal = el('button', '', 'Add to calendar');
+        cal.type = 'button';
+        cal.addEventListener('click', () => downloadCalendar(s));
+        details.appendChild(cal);
+        info.appendChild(details);
 
         const soldOut = s.status === 'sold-out';
         const btn = el('a', 'tour-btn' + (soldOut ? ' off' : ''), soldOut ? 'Sold Out' : 'Tickets');
@@ -867,6 +1108,55 @@
 
         row.append(date, info, btn);
         list.appendChild(row);
+      });
+    }
+
+    // ---- Guest link, listen block, footer, share ----
+    function renderExtras() {
+      const g = document.getElementById('guestName');
+      if (GIOVANNA_URL && /^https?:\/\//i.test(GIOVANNA_URL)) {
+        const a = document.createElement('a');
+        a.href = GIOVANNA_URL; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.textContent = g.textContent;
+        g.replaceChildren(a);
+      }
+
+      const listen = document.getElementById('tourListen');
+      if (LISTEN_EMBED_URL.startsWith('https://open.spotify.com/embed/')) {
+        const f = document.createElement('iframe');
+        f.src = LISTEN_EMBED_URL; f.height = '152'; f.loading = 'lazy';
+        f.allow = 'encrypted-media'; f.title = 'Listen to Felix Ames';
+        listen.appendChild(f); listen.hidden = false;
+      } else if (/^https?:\/\//i.test(LISTEN_URL)) {
+        const a = document.createElement('a');
+        a.className = 'tour-btn'; a.href = LISTEN_URL; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.textContent = 'Listen to Did The Rain Stop?';
+        listen.appendChild(a); listen.hidden = false;
+      }
+
+      const links = document.getElementById('footLinks');
+      const add = (label, url) => {
+        const a = document.createElement('a');
+        a.textContent = label; a.href = url;
+        if (/^https?:/i.test(url)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+        links.appendChild(a);
+      };
+      SOCIALS.forEach((x) => x.url && add(x.label, x.url));
+      if (CONTACT_EMAIL) add('Contact', 'mailto:' + CONTACT_EMAIL);
+      if (PRIVACY_URL) add('Privacy', PRIVACY_URL);
+
+      const share = document.getElementById('shareBtn');
+      share.addEventListener('click', async () => {
+        const url = location.origin + location.pathname + '#tour';
+        try {
+          if (navigator.share) {
+            await navigator.share({ title: 'Felix Ames — Did The Rain Stop? Tour', text: 'Tour dates & tickets', url });
+          } else {
+            await navigator.clipboard.writeText(url);
+            share.textContent = 'Link copied';
+            setTimeout(() => (share.textContent = 'Share'), 2000);
+          }
+        } catch (e) { /* user cancelled */ }
       });
     }
 
