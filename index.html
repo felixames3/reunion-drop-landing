@@ -18,7 +18,7 @@
   <meta name="twitter:description" content="Vinyl preorder. Limited pressing, signed by Felix.">
   <meta name="twitter:image" content="https://www.reunionrecords.store/mockup-social.png">
 
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Barlow+Condensed:wght@300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,700;1,300;1,700&family=Barlow+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -355,12 +355,27 @@
     .panel { width: 100%; display: flex; flex-direction: column; align-items: center; }
     .panel[hidden] { display: none; }
 
+    /* Tour page: everything bold */
+    #panel-tour, #panel-tour * { font-weight: 700; }
+
+    /* Shared header (top mark + tabs): bold and easier to read */
+    .top-mark { font-weight: 700; color: rgba(240, 234, 224, 0.85); }
+    .tab { font-weight: 700; color: rgba(240, 234, 224, 0.6); }
+    .tab:hover { color: var(--bone); }
+
+    /* Tour page: brighter small text so it reads clearly */
+    #panel-tour .artist-name { color: rgba(240, 234, 224, 0.85); }
+    #panel-tour .future-label { color: rgba(240, 234, 224, 0.85); }
+    #panel-tour .consent-note { color: rgba(240, 234, 224, 0.75); }
+    #panel-tour .text-input::placeholder { color: rgba(240, 234, 224, 0.65); }
+    #panel-tour .status-msg { color: var(--bone); }
+
     /* ---- TOUR ---- */
     .tour-list {
       width: 100%;
       max-width: 660px;
       margin-bottom: 44px;
-      background: #7f7c6c;
+      background: var(--bone);
       padding: 6px 26px;
     }
 
