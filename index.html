@@ -463,6 +463,138 @@
     }
     .share-btn:hover { background: var(--red); color: var(--paper); }
 
+    /* ---- Countdown ---- */
+    .countdown { width: 100%; max-width: 660px; margin: 0 auto 26px; text-align: center; }
+    .countdown[hidden] { display: none; }
+    .cd-label, .cd-sub {
+      font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 13px;
+      letter-spacing: 0.25em; text-transform: uppercase; color: var(--red);
+    }
+    .cd-sub { color: var(--ink); font-weight: 500; letter-spacing: 0.18em; margin-top: 12px; }
+    .cd-units { display: flex; justify-content: center; align-items: flex-start; gap: 6px; margin: 12px 0 0; }
+    .cd-unit {
+      min-width: 0; flex: 1 1 0; max-width: 130px;
+      background: var(--paper-light); border: 3px solid var(--ink);
+      padding: 12px 4px 8px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .cd-unit b {
+      font-family: 'Abril Fatface', 'Playfair Display', serif; font-weight: normal;
+      font-size: clamp(34px, 10vw, 62px); line-height: 1; color: var(--red);
+      font-variant-numeric: tabular-nums;
+    }
+    .cd-unit span {
+      font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 11px;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink);
+    }
+    .cd-sep {
+      font-family: 'Abril Fatface', serif; font-size: clamp(26px, 7vw, 44px);
+      color: var(--ink); line-height: 1; padding-top: 14px;
+    }
+    @media (max-width: 480px) { .cd-unit span { font-size: 10px; letter-spacing: 0.14em; } .cd-sep { display: none; } }
+
+    /* ---- Tour video: autoplays once, settles on a still, replay on demand ---- */
+    .tour-photo.tour-video { max-width: 440px; background: #14100b; }
+    .tour-video video {
+      display: block; width: 100%; aspect-ratio: 4 / 5;
+      object-fit: cover; object-position: 50% 28%;
+      filter: grayscale(1) sepia(0.8) contrast(1) brightness(1.5);
+    }
+    .tv-controls {
+      position: absolute; right: 10px; bottom: 10px; z-index: 2;
+      display: flex; gap: 8px; align-items: center;
+    }
+    .tv-btn {
+      background: rgba(245, 239, 226, 0.92); color: var(--ink);
+      border: 2px solid var(--ink); cursor: pointer;
+      font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 11px;
+      letter-spacing: 0.2em; text-transform: uppercase; padding: 7px 12px; line-height: 1;
+    }
+    .tv-btn:hover { background: var(--red); border-color: var(--red); color: var(--paper-light); }
+    .tv-play { width: 40px; height: 40px; padding: 0; border-radius: 50%; font-size: 15px; padding-left: 3px; }
+    .tv-btn[hidden] { display: none; }
+
+    /* ---- Club CTA on the tour tab ---- */
+    .club-cta {
+      width: 100%; max-width: 660px; margin: -14px 0 40px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      border: 3px solid var(--ink); background: var(--paper-light); padding: 16px 20px;
+    }
+    .club-cta-text { display: flex; flex-direction: column; gap: 4px; text-align: left; }
+    .club-cta-text b { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
+    .club-cta-text span { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 17px; color: var(--ink); }
+    @media (max-width: 480px) { .club-cta { flex-direction: column; align-items: stretch; text-align: center; } .club-cta-text { text-align: center; } }
+
+    /* ---- Fan hub (Club tab) ---- */
+    .club-kicker { margin-top: 0; }
+    .club-name {
+      display: block; text-align: center; font-family: 'Abril Fatface', 'Playfair Display', serif;
+      font-size: clamp(54px, 15vw, 110px); line-height: 0.95; color: var(--red); text-transform: uppercase;
+    }
+    .hub-card { width: 100%; max-width: 660px; margin: 0 0 26px; background: var(--paper-light); border: 3px solid var(--ink); padding: 22px 26px; }
+    .hub-h { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); }
+    .hub-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 17px; color: var(--ink); margin: 4px 0 14px; }
+    .hub-note { font-family: 'Cormorant Garamond', serif; font-size: 20px; line-height: 1.5; color: var(--ink); margin-top: 10px; white-space: pre-line; }
+    .hub-perks { list-style: none; margin: 0 0 20px; padding: 0; }
+    .hub-perks li {
+      font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--ink); padding: 10px 0 10px 26px; position: relative; border-bottom: 1px solid rgba(59, 42, 26, 0.25); text-align: left;
+    }
+    .hub-perks li:last-child { border-bottom: none; }
+    .hub-perks li::before { content: '\2605'; color: var(--red); position: absolute; left: 0; }
+    #clubJoin .form { gap: 12px; max-width: 420px; margin: 0 auto; }
+    select.text-input { appearance: none; -webkit-appearance: none; cursor: pointer; }
+    #clubHome { width: 100%; display: flex; flex-direction: column; align-items: center; }
+    #clubHome[hidden] { display: none; }
+
+    .stub {
+      width: 100%; max-width: 660px; display: grid; grid-template-columns: minmax(0, 1fr) 110px;
+      background: var(--paper-light); border: 3px solid var(--ink); position: relative; margin-bottom: 14px;
+    }
+    .stub-main { padding: 22px 24px; text-align: left; }
+    .stub-kicker { font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--red); }
+    .stub-title { font-family: 'Abril Fatface', 'Playfair Display', serif; font-size: clamp(28px, 7vw, 40px); line-height: 1.05; color: var(--ink); margin: 6px 0 4px; text-transform: uppercase; }
+    .stub-sub, .stub-city { font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
+    .stub-city { margin-top: 10px; color: var(--red); font-weight: 700; font-size: 14px; }
+    .stub-tear {
+      border-left: 2px dashed var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      background: rgba(184, 64, 47, 0.08);
+    }
+    .stub-tear span { font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ink); }
+    .stub-tear b { font-family: 'Abril Fatface', serif; font-weight: normal; font-size: 30px; color: var(--red); font-variant-numeric: tabular-nums; }
+    .stub::before, .stub::after {
+      content: ''; position: absolute; right: calc(110px - 11px); width: 22px; height: 22px; border-radius: 50%;
+      background: var(--paper); border: 3px solid var(--ink);
+    }
+    .stub::before { top: -14px; }
+    .stub::after { bottom: -14px; }
+    .stub-actions { margin: 6px 0 30px; }
+    @media (max-width: 480px) { .stub { grid-template-columns: minmax(0, 1fr) 84px; } .stub::before, .stub::after { right: calc(84px - 11px); } .stub-tear b { font-size: 24px; } }
+
+    .hub-row {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px;
+      padding: 12px 0; border-bottom: 1px solid rgba(59, 42, 26, 0.25); text-align: left;
+    }
+    .hub-row:last-child { border-bottom: none; }
+    .hub-row-name { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); }
+    .hub-row-meta { font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(59, 42, 26, 0.75); margin-top: 3px; }
+    .hub-pick {
+      background: transparent; color: var(--red); border: 2px solid var(--red); cursor: pointer; white-space: nowrap;
+      font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; padding: 9px 14px;
+    }
+    .hub-pick:hover { background: var(--red); color: var(--paper-light); }
+    .hub-pick.on { background: var(--red); color: var(--paper-light); }
+    .hub-pick:disabled { opacity: 0.6; cursor: default; }
+    .hub-vote {
+      position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; margin: 0 0 8px;
+      border: 2px solid var(--ink); background: transparent; cursor: pointer; padding: 12px 14px; overflow: hidden; text-align: left;
+      font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink);
+    }
+    .hub-vote .bar { position: absolute; inset: 0 auto 0 0; width: 0; background: rgba(184, 64, 47, 0.22); transition: width 0.5s ease; z-index: 0; }
+    .hub-vote > span { position: relative; z-index: 1; }
+    .hub-vote .ct { font-weight: 500; font-size: 13px; letter-spacing: 0.14em; }
+    .hub-vote.on { border-color: var(--red); color: var(--red); }
+    .hub-vote.on .bar { background: rgba(184, 64, 47, 0.3); }
+
     /* ---- Photo: toned to the poster's sepia, framed in ink ---- */
     .tour-photo {
       position: relative;
@@ -710,6 +842,7 @@
 
       <nav class="tabs" role="tablist">
         <button class="tab active" role="tab" id="tabBtn-tour" data-tab="tour" aria-selected="true">Tour</button>
+        <button class="tab" role="tab" id="tabBtn-club" data-tab="club" aria-selected="false">Club</button>
         <button class="tab" role="tab" id="tabBtn-merch" data-tab="merch" aria-selected="false">Merch</button>
       </nav>
 
@@ -785,6 +918,74 @@
 
       </div><!-- /panel-merch -->
 
+      <!-- ================= CLUB TAB (fan hub) ================= -->
+      <div class="panel fade" id="panel-club" role="tabpanel" hidden>
+        <h1 class="poster-title club-title" aria-label="The Rain Check Club">
+          <span class="pt-sub club-kicker">Felix Ames<i>&#9733;</i>Did The Rain Stop? Tour</span>
+          <span class="club-name">Rain Check<br>Club</span>
+        </h1>
+        <p class="tour-pitch" id="clubPitch">For the people who showed up in the rain.</p>
+
+        <!-- Not a member yet -->
+        <div id="clubJoin" class="hub-card">
+          <ul class="hub-perks" id="clubPerks"></ul>
+          <form class="form" id="clubForm">
+            <input class="text-input" type="email" id="clubEmail" placeholder="Your email" required autocomplete="email" />
+            <input class="text-input" type="tel" id="clubPhone" placeholder="Phone (optional)" autocomplete="tel" />
+            <select class="text-input" id="clubCity" aria-label="Which show are you coming to?">
+              <option value="">Which show are you coming to?</option>
+            </select>
+            <input class="text-input" type="text" id="clubZip" placeholder="Zip code (optional)" inputmode="numeric" autocomplete="postal-code" maxlength="10" />
+            <p class="consent-note">
+              By adding your number you agree to receive texts from Felix Ames<br>
+              about tour dates. Msg &amp; data rates may apply. Reply STOP to opt out.
+            </p>
+            <button class="submit-btn" type="submit" id="clubSubmit" data-label="Join the club">Join the club</button>
+            <div class="status-msg" id="clubStatus"></div>
+          </form>
+        </div>
+
+        <!-- Member home -->
+        <div id="clubHome" hidden>
+          <div class="stub" id="clubStub">
+            <div class="stub-main">
+              <div class="stub-kicker">Admit one</div>
+              <div class="stub-title">Rain Check Club</div>
+              <div class="stub-sub">Felix Ames &middot; Did The Rain Stop? Tour</div>
+              <div class="stub-city" id="stubCity"></div>
+            </div>
+            <div class="stub-tear"><span>No.</span><b id="stubNo">----</b></div>
+          </div>
+          <div class="stub-actions">
+            <button class="share-btn" id="stubShare" type="button">Share your stub</button>
+          </div>
+
+          <div class="hub-card" id="hubNoteCard" hidden>
+            <div class="hub-h">A note from Felix</div>
+            <p class="hub-note" id="hubNote"></p>
+          </div>
+
+          <div class="hub-card" id="hubGoingCard">
+            <div class="hub-h">Who&rsquo;s coming</div>
+            <p class="hub-sub">Tell us which show you&rsquo;ll be at.</p>
+            <div id="hubGoing"></div>
+          </div>
+
+          <div class="hub-card" id="hubVoteCard" hidden>
+            <div class="hub-h">Pick a song for the set</div>
+            <p class="hub-sub">One pick. You can change it. The most-voted songs make the setlist.</p>
+            <div id="hubVotes"></div>
+          </div>
+
+          <div class="status-msg" id="hubStatus"></div>
+        </div>
+
+        <footer class="site-foot">
+          <div class="links" id="clubFootLinks"></div>
+          <div>&copy; Reunion Records</div>
+        </footer>
+      </div><!-- /panel-club -->
+
       <!-- ================= TOUR TAB ================= -->
       <div class="panel fade" id="panel-tour" role="tabpanel">
         <h1 class="poster-title" aria-label="Felix Ames — Did The Rain Stop? Tour — Live in the U.S.">
@@ -796,16 +997,41 @@
         <p class="tour-guest">with special guest <span id="guestName">GIOVANNA</span></p>
         <p class="tour-pitch">An intimate night of healing with Felix Ames</p>
 
+        <div class="countdown" id="tourCountdown" hidden aria-live="off">
+          <div class="cd-label" id="cdLabel"></div>
+          <div class="cd-units" role="timer" aria-label="Time until the tour starts">
+            <div class="cd-unit"><b id="cdD">0</b><span>Days</span></div>
+            <div class="cd-sep" aria-hidden="true">:</div>
+            <div class="cd-unit"><b id="cdH">00</b><span>Hours</span></div>
+            <div class="cd-sep" aria-hidden="true">:</div>
+            <div class="cd-unit"><b id="cdM">00</b><span>Min</span></div>
+            <div class="cd-sep" aria-hidden="true">:</div>
+            <div class="cd-unit"><b id="cdS">00</b><span>Sec</span></div>
+          </div>
+          <div class="cd-sub" id="cdSub"></div>
+        </div>
+
         <div class="tour-meta-row">
-          <span id="tourCountdown"></span>
           <button class="share-btn" id="shareBtn" type="button">Share</button>
         </div>
 
-        <div class="tour-photo">
-          <img src="live-photo.jpg" alt="Felix Ames performing live" width="1600" height="1068">
+        <div class="tour-photo tour-video" id="tourVideoWrap">
+          <video id="tourVideo" muted playsinline preload="metadata" poster="tour-clip-poster.jpg"
+                 aria-label="Felix Ames performing live on the last tour" width="540" height="960">
+            <source src="tour-clip.mp4" type="video/mp4">
+          </video>
+          <div class="tv-controls">
+            <button class="tv-btn" id="tvSound" type="button" aria-pressed="false" aria-label="Turn sound on">Sound off</button>
+            <button class="tv-btn tv-play" id="tvReplay" type="button" aria-label="Play video" hidden>&#9654;</button>
+          </div>
         </div>
 
         <div class="tour-list" id="tourList"></div>
+
+        <div class="club-cta">
+          <div class="club-cta-text"><b>Join the Rain Check Club</b><span>Your stub, set-list votes &amp; first access to tickets.</span></div>
+          <a href="#club" class="tour-btn" id="clubCtaLink">Join</a>
+        </div>
 
         <div class="future-drops" id="tourSignup">
           <div class="future-label">Be first to hear about new dates &amp; ticket drops</div>
@@ -885,6 +1111,18 @@
     const SOCIALS = [               // { label: 'Instagram', url: 'https://instagram.com/...' }
     ];
 
+    // ---- FAN HUB (Rain Check Club) ----
+    const FAN_HUB_URL = 'https://reunion-command-center.vercel.app/api/fan-hub';
+    const HUB_PITCH   = 'For the people who showed up in the rain.';
+    const HUB_PERKS   = [               // bullets shown above the join form
+      'Your numbered ticket stub',
+      'First access when tickets go live',
+      'Tell us which show you\u2019re coming to',
+      'A note from Felix before the tour starts',
+    ];
+    const HUB_NOTE    = '';             // "A note from Felix" shown to members. Blank hides it. Line breaks are kept.
+    const HUB_SONGS   = [];             // song titles fans can vote on for the set, e.g. ['Song One', 'Song Two']. Empty hides voting.
+
     // =========================================================
     // END CONFIG
     // =========================================================
@@ -895,9 +1133,10 @@
 
       // ---- Tabs ----
       function showTab(name) {
-        if (name !== 'tour' && name !== 'merch') name = 'tour';
-        document.body.classList.toggle('theme-tour', name === 'tour');
-        ['tour', 'merch'].forEach((t) => {
+        if (name !== 'tour' && name !== 'merch' && name !== 'club') name = 'tour';
+        document.body.classList.toggle('theme-tour', name !== 'merch');
+        if (name !== 'tour') { const tv = document.getElementById('tourVideo'); tv && tv.pause(); }
+        ['tour', 'club', 'merch'].forEach((t) => {
           document.getElementById('panel-' + t).hidden = (t !== name);
           const btn = document.getElementById('tabBtn-' + t);
           btn.classList.toggle('active', t === name);
@@ -907,6 +1146,7 @@
         window.scrollTo(0, 0);
         // The Shopify widget can't lay itself out inside a hidden panel,
         // so load it the first time Merch is actually visible.
+        if (name === 'club') openClub();
         if (name === 'merch' && DROP_LIVE && !window.__shopifyLoaded) {
           window.__shopifyLoaded = true;
           loadShopifyBuyButton();
@@ -921,6 +1161,267 @@
       });
       renderTour();
       renderExtras();
+
+
+      // ---- Club footer links mirror the tour footer ----
+      document.querySelectorAll('#footLinks a').forEach((a) =>
+        document.getElementById('clubFootLinks').appendChild(a.cloneNode(true))
+      );
+      document.getElementById('clubCtaLink').addEventListener('click', (e) => { e.preventDefault(); showTab('club'); });
+
+      // ---- Tour video: plays once when it scrolls into view, then rests on a still ----
+      (function initTourVideo() {
+        const v = document.getElementById('tourVideo');
+        const replay = document.getElementById('tvReplay');
+        const sound = document.getElementById('tvSound');
+        const showReplay = (label) => { replay.hidden = false; replay.setAttribute('aria-label', label); };
+        const play = () => {
+          replay.hidden = true;
+          const p = v.play();
+          if (p && p.catch) p.catch(() => showReplay('Play video'));   // autoplay blocked (e.g. Low Power Mode)
+        };
+        v.addEventListener('ended', () => showReplay('Replay video'));
+        replay.addEventListener('click', () => { v.currentTime = 0; play(); });
+        sound.addEventListener('click', () => {
+          v.muted = !v.muted;
+          sound.textContent = v.muted ? 'Sound off' : 'Sound on';
+          sound.setAttribute('aria-pressed', String(!v.muted));
+          sound.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
+        });
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+          showReplay('Play video');
+          return;
+        }
+        let started = false;
+        const io = new IntersectionObserver((entries) => {
+          if (!started && entries[0].isIntersecting) { started = true; play(); io.disconnect(); }
+        }, { threshold: 0.5 });
+        io.observe(v);
+      })();
+
+      // ---- Fan hub: Rain Check Club ----
+      const HUB_KEY = 'rcc.member';
+      let hubMember = null;
+      try { hubMember = JSON.parse(localStorage.getItem(HUB_KEY)); } catch (e) { hubMember = null; }
+      if (hubMember && !hubMember.token) hubMember = null;
+      let hubData = null;
+
+      const mk = (tag, cls, text) => {
+        const n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text != null) n.textContent = text;
+        return n;
+      };
+      function saveMember() {
+        try {
+          if (hubMember) localStorage.setItem(HUB_KEY, JSON.stringify(hubMember));
+          else localStorage.removeItem(HUB_KEY);
+        } catch (e) { /* private mode: still works this visit */ }
+      }
+      function cityName(s) { return s.label || s.city; }
+      function showLine(name) {
+        const s = upcomingShows().find((x) => cityName(x) === name);
+        if (!s) return name;
+        return name + ' · ' + s.d.toLocaleString('en-US', { month: 'short', day: 'numeric' });
+      }
+      function hubStatus(msg, isError) {
+        const el = document.getElementById('hubStatus');
+        el.className = 'status-msg' + (isError ? ' error' : '');
+        el.textContent = msg || '';
+      }
+
+      function openClub() {
+        // Perks + pitch + city choices for the join form
+        document.getElementById('clubPitch').textContent = HUB_PITCH;
+        const perks = document.getElementById('clubPerks');
+        perks.textContent = '';
+        HUB_PERKS.forEach((t) => perks.appendChild(mk('li', '', t)));
+        const sel = document.getElementById('clubCity');
+        if (sel.options.length <= 1) {
+          upcomingShows().forEach((s) => {
+            const o = mk('option', '', showLine(cityName(s)));
+            o.value = cityName(s);
+            sel.appendChild(o);
+          });
+        }
+        renderClub();
+        if (hubMember) loadHub();
+      }
+
+      function renderClub() {
+        const member = !!hubMember;
+        document.getElementById('clubJoin').hidden = member;
+        document.getElementById('clubHome').hidden = !member;
+        if (!member) return;
+        document.getElementById('stubNo').textContent = hubMember.memberNumber != null
+          ? String(hubMember.memberNumber).padStart(4, '0') : '—';
+        document.getElementById('stubCity').textContent = hubMember.city
+          ? showLine(hubMember.city) : 'Pick your show below';
+        const note = document.getElementById('hubNote');
+        note.textContent = HUB_NOTE;
+        document.getElementById('hubNoteCard').hidden = !HUB_NOTE.trim();
+        document.getElementById('hubVoteCard').hidden = !HUB_SONGS.length;
+        renderGoing();
+        renderVotes();
+      }
+
+      async function loadHub() {
+        try {
+          const q = new URLSearchParams();
+          if (hubMember && hubMember.token) q.set('token', hubMember.token);
+          if (HUB_SONGS.length) q.set('songs', HUB_SONGS.join('|'));
+          const res = await fetch(FAN_HUB_URL + '?' + q.toString());
+          if (!res.ok) throw new Error('bad response');
+          hubData = await res.json();
+          if (hubMember && hubData.me) {
+            hubMember.memberNumber = hubData.me.memberNumber;
+            hubMember.city = hubData.me.city;
+            hubMember.vote = hubData.me.vote;
+            saveMember();
+          } else if (hubMember && hubData.me === null) {
+            // Token no longer recognised: send them back to the join form.
+            hubMember = null; saveMember(); hubData = null;
+          }
+          hubStatus('');
+        } catch (e) {
+          hubData = null;
+          if (hubMember) hubStatus('Live counts are loading slowly. Check back in a moment.', false);
+        }
+        renderClub();
+      }
+
+      async function hubPost(payload) {
+        const res = await fetch(FAN_HUB_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...payload, token: hubMember && hubMember.token }),
+        });
+        if (!res.ok) throw new Error('bad response');
+        return res.json();
+      }
+
+      function renderGoing() {
+        const box = document.getElementById('hubGoing');
+        box.textContent = '';
+        upcomingShows().forEach((s) => {
+          const name = cityName(s);
+          const n = hubData && hubData.going ? (hubData.going[name] || 0) : null;
+          const row = mk('div', 'hub-row');
+          const info = mk('div');
+          info.appendChild(mk('div', 'hub-row-name', name));
+          const when = s.d.toLocaleString('en-US', { month: 'short', day: 'numeric' }).toUpperCase();
+          const going = n == null ? '' : n === 0 ? ' · Be the first' : ' · ' + n + ' going';
+          info.appendChild(mk('div', 'hub-row-meta', when + (s.venue ? ' · ' + s.venue : '') + going));
+          const mine = hubMember && hubMember.city === name;
+          const btn = mk('button', 'hub-pick' + (mine ? ' on' : ''), mine ? 'Going ✓' : 'I’m going');
+          btn.type = 'button';
+          btn.addEventListener('click', async () => {
+            const prev = hubMember.city;
+            const next = mine ? null : name;
+            btn.disabled = true;
+            try {
+              await hubPost({ action: 'city', city: next });
+              hubMember.city = next; saveMember();
+              if (hubData && hubData.going) {
+                if (prev) hubData.going[prev] = Math.max(0, (hubData.going[prev] || 1) - 1);
+                if (next) hubData.going[next] = (hubData.going[next] || 0) + 1;
+              }
+              hubStatus('');
+            } catch (e) { hubStatus('Could not save that. Try again.', true); }
+            renderClub();
+          });
+          row.append(info, btn);
+          box.appendChild(row);
+        });
+      }
+
+      function renderVotes() {
+        const box = document.getElementById('hubVotes');
+        box.textContent = '';
+        const counts = hubData && hubData.votes ? hubData.votes : null;
+        const max = counts ? Math.max(1, ...Object.values(counts)) : 1;
+        HUB_SONGS.forEach((song) => {
+          const mine = hubMember && hubMember.vote === song;
+          const b = mk('button', 'hub-vote' + (mine ? ' on' : ''));
+          b.type = 'button';
+          const bar = mk('i', 'bar');
+          bar.style.width = counts ? Math.round(((counts[song] || 0) / max) * 100) + '%' : '0';
+          const label = mk('span', '', song + (mine ? ' ✓' : ''));
+          b.append(bar, label);
+          if (counts) b.appendChild(mk('span', 'ct', String(counts[song] || 0)));
+          b.addEventListener('click', async () => {
+            const prev = hubMember.vote;
+            if (prev === song) return;
+            try {
+              await hubPost({ action: 'vote', song });
+              hubMember.vote = song; saveMember();
+              if (hubData && hubData.votes) {
+                if (prev && hubData.votes[prev] != null) hubData.votes[prev] = Math.max(0, hubData.votes[prev] - 1);
+                hubData.votes[song] = (hubData.votes[song] || 0) + 1;
+              }
+              hubStatus('');
+            } catch (e) { hubStatus('Could not save your pick. Try again.', true); }
+            renderClub();
+          });
+          box.appendChild(b);
+        });
+      }
+
+      document.getElementById('clubForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('clubSubmit');
+        const status = document.getElementById('clubStatus');
+        const email = document.getElementById('clubEmail').value.trim();
+        const phone = document.getElementById('clubPhone').value.trim();
+        const zip   = document.getElementById('clubZip').value.trim();
+        const city  = document.getElementById('clubCity').value;
+        if (!email) return;
+        btn.disabled = true; btn.textContent = 'Joining...';
+        status.className = 'status-msg'; status.textContent = '';
+        const body = { action: 'join', email, source: 'reunion-landing-club' };
+        if (phone) body.phone = phone;
+        if (zip) body.zip = zip;
+        if (city) body.city = city;
+        try {
+          const res = await fetch(FAN_HUB_URL, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+          });
+          if (!res.ok) throw new Error('bad response');
+          const d = await res.json();
+          hubMember = { token: d.token, memberNumber: d.memberNumber, city: d.city || null, vote: null };
+          saveMember();
+          renderClub();
+          loadHub();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (err) {
+          // Club service unavailable: still capture them on the main list.
+          try {
+            const fb = { email, source: 'reunion-landing-club' };
+            if (phone) fb.phone = phone;
+            if (zip) fb.zip = zip;
+            const r2 = await fetch(SIGNUP_URL, {
+              method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(fb),
+            });
+            if (!r2.ok) throw new Error('bad response');
+            status.className = 'status-msg success';
+            status.textContent = 'You’re on the list. Your member number arrives when the club opens.';
+            btn.textContent = 'Done';
+          } catch (err2) {
+            status.className = 'status-msg error';
+            status.textContent = 'Something went wrong. Try again.';
+            btn.disabled = false; btn.textContent = btn.dataset.label;
+          }
+        }
+      });
+
+      document.getElementById('stubShare').addEventListener('click', async () => {
+        const url = location.origin + location.pathname + '#club';
+        const text = 'I’m in the Rain Check Club for Felix Ames’ Did The Rain Stop? Tour.';
+        try {
+          if (navigator.share) await navigator.share({ title: 'Rain Check Club', text, url });
+          else { await navigator.clipboard.writeText(url); hubStatus('Link copied.'); }
+        } catch (e) { /* cancelled */ }
+      });
 
       if (DROP_LIVE) {
         document.getElementById('preDrop').style.display  = 'none';
@@ -1035,21 +1536,52 @@
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     }
 
+    // ---- Countdown to tour start (then to the next show once the run begins) ----
+    let cdTimer = null;
+    function showStart(s) {
+      // Uses the show time (or doors) if given, else 8:00 PM, in the fan's local time.
+      const m = /(\d{1,2})(?::(\d{2}))?\s*(AM|PM)/i.exec(s.show || s.doors || '8:00 PM');
+      let h = m ? parseInt(m[1], 10) % 12 : 20;
+      if (m && m[3].toUpperCase() === 'PM') h += 12;
+      const d = new Date(s.d); d.setHours(h, m && m[2] ? parseInt(m[2], 10) : 0, 0, 0);
+      return d;
+    }
+    function startCountdown(shows) {
+      clearInterval(cdTimer);
+      const box = document.getElementById('tourCountdown');
+      if (!shows.length) { box.hidden = true; return; }
+      const target = showStart(shows[0]);
+      const todayStart = new Date(); todayStart.setHours(0, 0, 0, 0);
+      const tourStarted = new Date(TOUR_DATES[0].date + 'T12:00:00') < todayStart;
+      document.getElementById('cdLabel').textContent = tourStarted ? 'On the road · next show' : 'Tour starts in';
+      document.getElementById('cdSub').textContent = (shows[0].label || shows[0].city) + (shows[0].venue ? ' · ' + shows[0].venue : '');
+      const set = (id, v) => { document.getElementById(id).textContent = v; };
+      const pad = (n) => String(n).padStart(2, '0');
+      const tick = () => {
+        let ms = target - Date.now();
+        if (ms <= 0) {
+          clearInterval(cdTimer);
+          document.getElementById('cdLabel').textContent = 'Tonight';
+          ['cdD', 'cdH', 'cdM', 'cdS'].forEach((id) => set(id, id === 'cdD' ? '0' : '00'));
+          return;
+        }
+        const t = Math.floor(ms / 1000);
+        set('cdD', Math.floor(t / 86400));
+        set('cdH', pad(Math.floor(t % 86400 / 3600)));
+        set('cdM', pad(Math.floor(t % 3600 / 60)));
+        set('cdS', pad(t % 60));
+      };
+      tick();
+      box.hidden = false;
+      cdTimer = setInterval(tick, matchMedia('(prefers-reduced-motion: reduce)').matches ? 60000 : 1000);
+    }
+
     function renderTour() {
       const list  = document.getElementById('tourList');
       const shows = upcomingShows();
       list.textContent = '';
 
-      // Countdown to the first show
-      const cd = document.getElementById('tourCountdown');
-      if (shows.length) {
-        const today = new Date(); today.setHours(0, 0, 0, 0);
-        const days = Math.round((shows[0].d - today) / 86400000);
-        const when = days === 0 ? 'Tonight' : days === 1 ? 'Tomorrow' : days + ' days';
-        cd.textContent = 'First show · ' + (shows[0].label || shows[0].city) + ' · ' + when;
-      } else {
-        cd.textContent = '';
-      }
+      startCountdown(shows);
 
       if (!shows.length) {
         const p = document.createElement('p');
