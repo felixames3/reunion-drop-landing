@@ -360,7 +360,8 @@
       width: 100%;
       max-width: 660px;
       margin-bottom: 44px;
-      border-top: 0.5px solid rgba(240, 234, 224, 0.12);
+      background: #7f7c6c;
+      padding: 6px 26px;
     }
 
     .tour-row {
@@ -369,7 +370,7 @@
       align-items: center;
       gap: 18px;
       padding: 22px 0;
-      border-bottom: 0.5px solid rgba(240, 234, 224, 0.12);
+      border-bottom: 0.5px solid rgba(0, 0, 0, 0.25);
       text-align: left;
     }
 
@@ -378,7 +379,7 @@
       font-weight: 300;
       letter-spacing: 0.25em;
       text-transform: uppercase;
-      color: var(--bone-dim);
+      color: #000;
       line-height: 1.5;
     }
 
@@ -387,26 +388,26 @@
       font-family: 'Cormorant Garamond', serif;
       font-size: 30px;
       letter-spacing: 0.02em;
-      color: var(--bone);
+      color: #000;
     }
 
-    .tour-date .mon { font-size: 11px; }
+    .tour-date .mon { font-size: 12px; }
 
     .tour-city {
-      font-size: 22px;
-      font-weight: 300;
+      font-size: 24px;
+      font-weight: 400;
       letter-spacing: 0.03em;
-      color: var(--bone);
+      color: #000;
       line-height: 1.2;
     }
 
     .tour-venue {
       font-family: 'Barlow Condensed', sans-serif;
-      font-size: 11px;
-      font-weight: 300;
-      letter-spacing: 0.22em;
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--bone-faint);
+      color: #000;
       margin-top: 6px;
     }
 
@@ -415,15 +416,15 @@
       text-decoration: none;
       text-align: center;
       white-space: nowrap;
-      background: var(--bone);
-      border: 0.5px solid var(--bone);
+      background: #000;
+      border: 0.5px solid #000;
       padding: 12px 22px;
       font-family: 'Barlow Condensed', sans-serif;
       font-size: 11px;
       font-weight: 400;
       letter-spacing: 0.3em;
       text-transform: uppercase;
-      color: #0D0B08;
+      color: var(--bone);
       transition: opacity 0.25s;
     }
 
@@ -431,8 +432,8 @@
 
     .tour-btn.off {
       background: transparent;
-      color: var(--bone-faint);
-      border-color: rgba(240, 234, 224, 0.2);
+      color: rgba(0, 0, 0, 0.6);
+      border-color: rgba(0, 0, 0, 0.4);
       pointer-events: none;
     }
 
@@ -441,7 +442,7 @@
       font-weight: 300;
       font-style: italic;
       letter-spacing: 0.04em;
-      color: var(--bone-dim);
+      color: #000;
       padding: 34px 0;
       text-align: center;
     }
@@ -548,7 +549,7 @@
       <!-- ================= TOUR TAB ================= -->
       <div class="panel" id="panel-tour" role="tabpanel">
         <div class="artist-name">Felix Ames</div>
-        <h1 class="album-title">Live</h1>
+        <h1 class="album-title">Did The Rain Stop? Tour</h1>
 
         <div class="rule"></div>
 
@@ -629,18 +630,24 @@
         });
         if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
         window.scrollTo(0, 0);
+        // The Shopify widget can't lay itself out inside a hidden panel,
+        // so load it the first time Merch is actually visible.
+        if (name === 'merch' && DROP_LIVE && !window.__shopifyLoaded) {
+          window.__shopifyLoaded = true;
+          loadShopifyBuyButton();
+        }
       }
       document.querySelectorAll('.tab').forEach((b) =>
         b.addEventListener('click', () => showTab(b.dataset.tab))
       );
-      showTab(location.hash.replace('#', ''));
       renderTour();
 
       if (DROP_LIVE) {
         document.getElementById('preDrop').style.display  = 'none';
         document.getElementById('liveDrop').style.display = 'flex';
-        loadShopifyBuyButton();
       }
+
+      showTab(location.hash.replace('#', ''));
 
       // ---- Waitlist form (pre-drop) ----
       document.getElementById('waitlistForm').addEventListener('submit', async (e) => {
