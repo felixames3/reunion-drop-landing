@@ -466,11 +466,10 @@
     /* ---- Countdown ---- */
     .countdown { width: 100%; max-width: 660px; margin: 0 auto 26px; text-align: center; }
     .countdown[hidden] { display: none; }
-    .cd-label, .cd-sub {
+    .cd-label {
       font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 13px;
       letter-spacing: 0.25em; text-transform: uppercase; color: var(--red);
     }
-    .cd-sub { color: var(--ink); font-weight: 500; letter-spacing: 0.18em; margin-top: 12px; }
     .cd-units { display: flex; justify-content: center; align-items: flex-start; gap: 6px; margin: 12px 0 0; }
     .cd-unit {
       min-width: 0; flex: 1 1 0; max-width: 130px;
@@ -1008,7 +1007,6 @@
             <div class="cd-sep" aria-hidden="true">:</div>
             <div class="cd-unit"><b id="cdS">00</b><span>Sec</span></div>
           </div>
-          <div class="cd-sub" id="cdSub"></div>
         </div>
 
         <div class="tour-meta-row">
@@ -1175,18 +1173,34 @@
         const replay = document.getElementById('tvReplay');
         const sound = document.getElementById('tvSound');
         const showReplay = (label) => { replay.hidden = false; replay.setAttribute('aria-label', label); };
-        const play = () => {
-          replay.hidden = true;
-          const p = v.play();
-          if (p && p.catch) p.catch(() => showReplay('Play video'));   // autoplay blocked (e.g. Low Power Mode)
-        };
-        v.addEventListener('ended', () => showReplay('Replay video'));
-        replay.addEventListener('click', () => { v.currentTime = 0; play(); });
-        sound.addEventListener('click', () => {
-          v.muted = !v.muted;
+        const syncSound = () => {
           sound.textContent = v.muted ? 'Sound off' : 'Sound on';
           sound.setAttribute('aria-pressed', String(!v.muted));
           sound.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
+        };
+        // Browsers only allow autoplay with sound once the visitor has interacted with the page.
+        // So: try with sound; if blocked, play muted and switch the sound on at their first tap/key.
+        const play = () => {
+          replay.hidden = true;
+          v.muted = false; syncSound();
+          const p = v.play();
+          if (p && p.catch) p.catch(() => {
+            v.muted = true; syncSound();
+            const p2 = v.play();
+            if (p2 && p2.catch) p2.catch(() => showReplay('Play video'));   // fully blocked (e.g. Low Power Mode)
+            const unmute = () => {
+              if (!v.paused && !v.ended) { v.muted = false; syncSound(); }
+              ['pointerdown', 'keydown'].forEach((t) => document.removeEventListener(t, unmute));
+            };
+            ['pointerdown', 'keydown'].forEach((t) => document.addEventListener(t, unmute));
+          });
+        };
+        v.addEventListener('ended', () => showReplay('Replay video'));
+        replay.addEventListener('click', () => { v.currentTime = 0; play(); });
+        sound.addEventListener('click', (e) => {
+          e.stopPropagation();
+          v.muted = !v.muted;
+          syncSound();
         });
         if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
           showReplay('Play video');
@@ -1554,7 +1568,6 @@
       const todayStart = new Date(); todayStart.setHours(0, 0, 0, 0);
       const tourStarted = new Date(TOUR_DATES[0].date + 'T12:00:00') < todayStart;
       document.getElementById('cdLabel').textContent = tourStarted ? 'On the road · next show' : 'Tour starts in';
-      document.getElementById('cdSub').textContent = (shows[0].label || shows[0].city) + (shows[0].venue ? ' · ' + shows[0].venue : '');
       const set = (id, v) => { document.getElementById(id).textContent = v; };
       const pad = (n) => String(n).padStart(2, '0');
       const tick = () => {
