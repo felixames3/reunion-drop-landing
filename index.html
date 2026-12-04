@@ -420,7 +420,7 @@
       text-transform: uppercase;
       color: var(--ink);
       text-align: center;
-      margin: 26px 0 8px;
+      margin: 22px 0 20px;
     }
     .tour-guest a { color: var(--red); text-decoration: none; border-bottom: 1px solid var(--red); }
 
@@ -492,9 +492,10 @@
     @media (max-width: 480px) { .cd-unit span { font-size: 10px; letter-spacing: 0.14em; } .cd-sep { display: none; } }
 
     /* ---- Tour video: autoplays once, settles on a still, replay on demand ---- */
-    .tour-photo.tour-video { max-width: 340px; background: #14100b; }
+    .tour-photo.tour-video { max-width: 270px; background: #14100b; }
     .tour-video video {
-      display: block; width: 100%; aspect-ratio: 4 / 5;
+      display: block; width: 100%; height: auto; aspect-ratio: 4 / 5;
+      max-height: 58vh; max-height: 58svh;
       object-fit: cover; object-position: 50% 28%;
       filter: grayscale(1) sepia(0.8) contrast(1) brightness(1.5);
     }
@@ -606,6 +607,22 @@
     .hub-vote .ct { font-weight: 500; font-size: 13px; letter-spacing: 0.14em; }
     .hub-vote.on { border-color: var(--red); color: var(--red); }
     .hub-vote.on .bar { background: rgba(184, 64, 47, 0.3); }
+
+    /* ---- Compact hero on phones so the dates are reachable sooner ---- */
+    @media (max-width: 600px) {
+      .pt-line { font-size: clamp(44px, 12.5vw, 80px); }
+      .pt-sub { margin: 6px 0 4px; font-size: clamp(11px, 3vw, 15px); }
+      .tour-guest { margin: 14px 0 12px; font-size: 12px; letter-spacing: 0.24em; }
+      .countdown { margin-bottom: 12px; }
+      .cd-label { font-size: 11px; }
+      .cd-units { margin-top: 8px; gap: 5px; }
+      .cd-unit { padding: 7px 2px 5px; gap: 3px; border-width: 2px; }
+      .cd-unit b { font-size: clamp(24px, 7.5vw, 38px); }
+      .cd-unit span { font-size: 9px; }
+      .tour-meta-row { margin-bottom: 14px; }
+      .share-btn { padding: 5px 14px; font-size: 11px; }
+      .tour-photo { margin-bottom: 20px; }
+    }
 
     /* ---- Photo: toned to the poster's sepia, framed in ink ---- */
     .tour-photo {
@@ -1017,7 +1034,6 @@
         </h1>
 
         <p class="tour-guest">with special guest <span id="guestName">GIOVANNA</span></p>
-        <p class="tour-pitch">An intimate night of healing with Felix Ames</p>
 
         <div class="countdown" id="tourCountdown" hidden aria-live="off">
           <div class="cd-label" id="cdLabel"></div>
@@ -1038,7 +1054,7 @@
 
         <div class="tour-photo tour-video" id="tourVideoWrap">
           <video id="tourVideo" muted playsinline preload="metadata" poster="tour-clip-poster.jpg"
-                 aria-label="Felix Ames performing live on the last tour" width="540" height="960">
+                 aria-label="Felix Ames performing live on the last tour" width="360" height="640">
             <source src="tour-clip.mp4" type="video/mp4">
           </video>
           <div class="tv-controls">
