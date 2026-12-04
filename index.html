@@ -492,7 +492,7 @@
     @media (max-width: 480px) { .cd-unit span { font-size: 10px; letter-spacing: 0.14em; } .cd-sep { display: none; } }
 
     /* ---- Tour video: autoplays once, settles on a still, replay on demand ---- */
-    .tour-photo.tour-video { max-width: 440px; background: #14100b; }
+    .tour-photo.tour-video { max-width: 340px; background: #14100b; }
     .tour-video video {
       display: block; width: 100%; aspect-ratio: 4 / 5;
       object-fit: cover; object-position: 50% 28%;
@@ -583,9 +583,22 @@
     .hub-pick:hover { background: var(--red); color: var(--paper-light); }
     .hub-pick.on { background: var(--red); color: var(--paper-light); }
     .hub-pick:disabled { opacity: 0.6; cursor: default; }
+    .leave-btn {
+      background: none; border: none; cursor: pointer; margin: 8px 0 0; padding: 4px;
+      font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: rgba(59, 42, 26, 0.6); border-bottom: 1px solid rgba(59, 42, 26, 0.35);
+    }
+    .leave-btn:hover { color: var(--red); border-bottom-color: var(--red); }
+    .hub-req { display: flex; gap: 10px; align-items: stretch; }
+    .hub-req .text-input { flex: 1 1 auto; min-width: 0; }
+    .hub-req .hub-pick { flex: 0 0 auto; }
+    .hub-mine { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px; color: var(--ink); margin-top: 12px; text-align: left; }
+    .hub-mine b { font-family: 'Oswald', sans-serif; font-style: normal; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--red); }
+    .hub-top { margin-top: 18px; text-align: left; }
+    .hub-top .hub-row-meta { margin-bottom: 8px; }
     .hub-vote {
       position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; margin: 0 0 8px;
-      border: 2px solid var(--ink); background: transparent; cursor: pointer; padding: 12px 14px; overflow: hidden; text-align: left;
+      border: 2px solid var(--ink); background: transparent; cursor: default; padding: 12px 14px; overflow: hidden; text-align: left;
       font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink);
     }
     .hub-vote .bar { position: absolute; inset: 0 auto 0 0; width: 0; background: rgba(184, 64, 47, 0.22); transition: width 0.5s ease; z-index: 0; }
@@ -970,13 +983,23 @@
             <div id="hubGoing"></div>
           </div>
 
-          <div class="hub-card" id="hubVoteCard" hidden>
-            <div class="hub-h">Pick a song for the set</div>
-            <p class="hub-sub">One pick. You can change it. The most-voted songs make the setlist.</p>
-            <div id="hubVotes"></div>
+          <div class="hub-card" id="hubVoteCard">
+            <div class="hub-h">Request a song</div>
+            <p class="hub-sub">Which song do you want to hear? One request each, and you can change it.</p>
+            <form class="hub-req" id="hubReqForm">
+              <input class="text-input" type="text" id="hubReqInput" placeholder="Song name" maxlength="80" autocomplete="off" required />
+              <button class="hub-pick on" type="submit" id="hubReqBtn">Send</button>
+            </form>
+            <div class="hub-mine" id="hubMine" hidden></div>
+            <div class="hub-top" id="hubTop" hidden>
+              <div class="hub-row-meta">Most requested</div>
+              <div id="hubVotes"></div>
+            </div>
           </div>
 
           <div class="status-msg" id="hubStatus"></div>
+
+          <button class="leave-btn" id="leaveBtn" type="button">Leave the club</button>
         </div>
 
         <footer class="site-foot">
@@ -1027,7 +1050,7 @@
         <div class="tour-list" id="tourList"></div>
 
         <div class="club-cta">
-          <div class="club-cta-text"><b>Join the Rain Check Club</b><span>Your stub, set-list votes &amp; first access to tickets.</span></div>
+          <div class="club-cta-text"><b>Join the Rain Check Club</b><span>Your stub, song requests &amp; first access to tickets on every tour.</span></div>
           <a href="#club" class="tour-btn" id="clubCtaLink">Join</a>
         </div>
 
@@ -1114,12 +1137,11 @@
     const HUB_PITCH   = 'For the people who showed up in the rain.';
     const HUB_PERKS   = [               // bullets shown above the join form
       'Your numbered ticket stub',
-      'First access when tickets go live',
+      'First access to tickets for every tour, for as long as you\u2019re in the club',
       'Tell us which show you\u2019re coming to',
       'A note from Felix before the tour starts',
     ];
     const HUB_NOTE    = '';             // "A note from Felix" shown to members. Blank hides it. Line breaks are kept.
-    const HUB_SONGS   = [];             // song titles fans can vote on for the set, e.g. ['Song One', 'Song Two']. Empty hides voting.
 
     // =========================================================
     // END CONFIG
@@ -1274,7 +1296,6 @@
         const note = document.getElementById('hubNote');
         note.textContent = HUB_NOTE;
         document.getElementById('hubNoteCard').hidden = !HUB_NOTE.trim();
-        document.getElementById('hubVoteCard').hidden = !HUB_SONGS.length;
         renderGoing();
         renderVotes();
       }
@@ -1283,7 +1304,6 @@
         try {
           const q = new URLSearchParams();
           if (hubMember && hubMember.token) q.set('token', hubMember.token);
-          if (HUB_SONGS.length) q.set('songs', HUB_SONGS.join('|'));
           const res = await fetch(FAN_HUB_URL + '?' + q.toString());
           if (!res.ok) throw new Error('bad response');
           hubData = await res.json();
@@ -1350,36 +1370,49 @@
       }
 
       function renderVotes() {
+        const mine = document.getElementById('hubMine');
+        if (hubMember && hubMember.vote) {
+          mine.textContent = 'Your request: ';
+          mine.appendChild(mk('b', '', hubMember.vote));
+          mine.hidden = false;
+        } else {
+          mine.hidden = true;
+        }
+        const top = hubData && Array.isArray(hubData.top) ? hubData.top : [];
+        document.getElementById('hubTop').hidden = !top.length;
         const box = document.getElementById('hubVotes');
         box.textContent = '';
-        const counts = hubData && hubData.votes ? hubData.votes : null;
-        const max = counts ? Math.max(1, ...Object.values(counts)) : 1;
-        HUB_SONGS.forEach((song) => {
-          const mine = hubMember && hubMember.vote === song;
-          const b = mk('button', 'hub-vote' + (mine ? ' on' : ''));
-          b.type = 'button';
+        const max = Math.max(1, ...top.map((t) => t.count));
+        top.forEach((t) => {
+          const row = mk('div', 'hub-vote' + (hubMember && hubMember.vote && sameSong(hubMember.vote, t.song) ? ' on' : ''));
           const bar = mk('i', 'bar');
-          bar.style.width = counts ? Math.round(((counts[song] || 0) / max) * 100) + '%' : '0';
-          const label = mk('span', '', song + (mine ? ' ✓' : ''));
-          b.append(bar, label);
-          if (counts) b.appendChild(mk('span', 'ct', String(counts[song] || 0)));
-          b.addEventListener('click', async () => {
-            const prev = hubMember.vote;
-            if (prev === song) return;
-            try {
-              await hubPost({ action: 'vote', song });
-              hubMember.vote = song; saveMember();
-              if (hubData && hubData.votes) {
-                if (prev && hubData.votes[prev] != null) hubData.votes[prev] = Math.max(0, hubData.votes[prev] - 1);
-                hubData.votes[song] = (hubData.votes[song] || 0) + 1;
-              }
-              hubStatus('');
-            } catch (e) { hubStatus('Could not save your pick. Try again.', true); }
-            renderClub();
-          });
-          box.appendChild(b);
+          bar.style.width = Math.round((t.count / max) * 100) + '%';
+          row.append(bar, mk('span', '', t.song), mk('span', 'ct', String(t.count)));
+          box.appendChild(row);
         });
       }
+      function songKey(t) {
+        return String(t).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+      }
+      function sameSong(a, b) { return songKey(a) === songKey(b); }
+
+      document.getElementById('hubReqForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const input = document.getElementById('hubReqInput');
+        const btn = document.getElementById('hubReqBtn');
+        const song = input.value.trim().replace(/\s+/g, ' ');
+        if (!song || !hubMember) return;
+        btn.disabled = true;
+        try {
+          await hubPost({ action: 'vote', song });
+          hubMember.vote = song; saveMember();
+          input.value = '';
+          hubStatus('');
+          loadHub();   // refresh the most-requested list
+        } catch (err) { hubStatus('Could not save your request. Try again.', true); }
+        btn.disabled = false;
+        renderClub();
+      });
 
       document.getElementById('clubForm').addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -1426,6 +1459,26 @@
             btn.disabled = false; btn.textContent = btn.dataset.label;
           }
         }
+      });
+
+      document.getElementById('leaveBtn').addEventListener('click', async () => {
+        if (!hubMember) return;
+        const ok = window.confirm('Leave the Rain Check Club?\n\nYou\u2019ll lose your member number and first access to tickets. You can rejoin any time.');
+        if (!ok) return;
+        const btn = document.getElementById('leaveBtn');
+        btn.disabled = true;
+        try {
+          await hubPost({ action: 'leave' });
+          hubMember = null; hubData = null; saveMember();
+          renderClub();
+          const st = document.getElementById('clubStatus');
+          st.className = 'status-msg';
+          st.textContent = 'You\u2019ve left the club. You can rejoin any time.';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (err) {
+          hubStatus('Could not leave the club. Try again.', true);
+        }
+        btn.disabled = false;
       });
 
       document.getElementById('stubShare').addEventListener('click', async () => {
