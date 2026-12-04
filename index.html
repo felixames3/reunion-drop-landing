@@ -326,6 +326,131 @@
       background: linear-gradient(to top, #0D0B08 60%, rgba(13, 11, 8, 0));
     }
 
+    /* ---- TABS ---- */
+    .tabs {
+      display: flex;
+      gap: 36px;
+      justify-content: center;
+      margin-bottom: 44px;
+    }
+
+    .tab {
+      background: none;
+      border: none;
+      border-bottom: 0.5px solid transparent;
+      padding: 6px 2px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--bone-faint);
+      cursor: pointer;
+      transition: color 0.25s, border-color 0.25s;
+    }
+
+    .tab:hover { color: var(--bone-dim); }
+    .tab.active { color: var(--bone); border-bottom-color: var(--bone-dim); }
+
+    .panel { width: 100%; display: flex; flex-direction: column; align-items: center; }
+    .panel[hidden] { display: none; }
+
+    /* ---- TOUR ---- */
+    .tour-list {
+      width: 100%;
+      max-width: 660px;
+      margin-bottom: 44px;
+      border-top: 0.5px solid rgba(240, 234, 224, 0.12);
+    }
+
+    .tour-row {
+      display: grid;
+      grid-template-columns: 78px 1fr auto;
+      align-items: center;
+      gap: 18px;
+      padding: 22px 0;
+      border-bottom: 0.5px solid rgba(240, 234, 224, 0.12);
+      text-align: left;
+    }
+
+    .tour-date {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 300;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--bone-dim);
+      line-height: 1.5;
+    }
+
+    .tour-date .day {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      letter-spacing: 0.02em;
+      color: var(--bone);
+    }
+
+    .tour-date .mon { font-size: 11px; }
+
+    .tour-city {
+      font-size: 22px;
+      font-weight: 300;
+      letter-spacing: 0.03em;
+      color: var(--bone);
+      line-height: 1.2;
+    }
+
+    .tour-venue {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--bone-faint);
+      margin-top: 6px;
+    }
+
+    .tour-btn {
+      display: inline-block;
+      text-decoration: none;
+      text-align: center;
+      white-space: nowrap;
+      background: var(--bone);
+      border: 0.5px solid var(--bone);
+      padding: 12px 22px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #0D0B08;
+      transition: opacity 0.25s;
+    }
+
+    .tour-btn:hover { opacity: 0.85; }
+
+    .tour-btn.off {
+      background: transparent;
+      color: var(--bone-faint);
+      border-color: rgba(240, 234, 224, 0.2);
+      pointer-events: none;
+    }
+
+    .tour-empty {
+      font-size: 16px;
+      font-weight: 300;
+      font-style: italic;
+      letter-spacing: 0.04em;
+      color: var(--bone-dim);
+      padding: 34px 0;
+      text-align: center;
+    }
+
+    @media (max-width: 480px) {
+      .tour-row { grid-template-columns: 56px 1fr; row-gap: 14px; }
+      .tour-row .tour-btn { grid-column: 1 / -1; }
+    }
+
     /* ---- MOBILE ---- */
     @media (max-width: 480px) {
       .page { padding: 80px 28px 80px; }
@@ -342,6 +467,14 @@
 
   <div class="page">
     <div class="content">
+
+      <nav class="tabs" role="tablist">
+        <button class="tab active" role="tab" id="tabBtn-tour" data-tab="tour" aria-selected="true">Tour</button>
+        <button class="tab" role="tab" id="tabBtn-merch" data-tab="merch" aria-selected="false">Merch</button>
+      </nav>
+
+      <!-- ================= MERCH TAB (vinyl lives here) ================= -->
+      <div class="panel" id="panel-merch" role="tabpanel" hidden>
 
       <div class="artist-name">Felix Ames</div>
       <h1 class="album-title">Did The Rain Stop?</h1>
@@ -410,6 +543,35 @@
         </div>
       </div>
 
+      </div><!-- /panel-merch -->
+
+      <!-- ================= TOUR TAB ================= -->
+      <div class="panel" id="panel-tour" role="tabpanel">
+        <div class="artist-name">Felix Ames</div>
+        <h1 class="album-title">Live</h1>
+
+        <div class="rule"></div>
+
+        <div class="tour-list" id="tourList"></div>
+
+        <div class="future-drops">
+          <div class="future-label">Get tour alerts &amp; new dates near you</div>
+          <form class="form" id="tourForm">
+            <input class="text-input" type="email" id="tourEmailInput" placeholder="Your email" required autocomplete="email" />
+            <input class="text-input" type="tel" id="tourPhoneInput" placeholder="Phone (optional)" autocomplete="tel" />
+            <input class="text-input" type="text" id="tourZipInput" placeholder="Zip code" inputmode="numeric" autocomplete="postal-code" maxlength="10" required />
+            <p class="consent-note">
+              By adding your number you agree to receive<br>
+              texts about tour dates. Reply STOP to opt out.
+            </p>
+            <button class="submit-btn" type="submit" id="tourSubmitBtn" data-label="Notify Me">
+              Notify Me
+            </button>
+            <div class="status-msg" id="tourStatusMsg"></div>
+          </form>
+        </div>
+      </div><!-- /panel-tour -->
+
     </div>
   </div>
 
@@ -429,6 +591,25 @@
     // Live product widget — pulls image, title, price, and quantity
     // selector straight from Shopify. Update these if you swap products.
 
+    // ---- TOUR DATES ----
+    // One line per show, soonest first. Fields:
+    //   date:   'YYYY-MM-DD'
+    //   city:   'Los Angeles, CA'
+    //   venue:  'The Echo'
+    //   url:    ticket link (opens in a new tab)
+    //   status: optional — 'sold-out' disables the button
+    // Past dates hide automatically.
+    const TOUR_DATES = [
+      // Add each show's ticket link as url: 'https://...' — until then the button reads "Soon".
+      { date: '2027-04-01', city: 'New York, NY',      venue: "Baby's All Right",                 url: '' },
+      { date: '2027-04-02', city: 'Philadelphia, PA',  venue: 'The Loft – City Winery',           url: '' },
+      { date: '2027-04-03', city: 'Washington, DC',    venue: 'Pearl Street Warehouse',           url: '' },
+      { date: '2027-04-07', city: 'Durham, NC',        venue: 'Stancyzks',                        url: '' },
+      { date: '2027-04-11', city: 'Atlanta, GA',       venue: 'Purgatory @ Masquerade',           url: '' },
+      { date: '2027-04-15', city: 'Chicago, IL',       venue: 'Schubas',                         url: '' },
+      { date: '2027-04-24', city: 'Los Angeles, CA',   venue: 'Peppermint Club',                 url: '' },
+    ];
+
     // =========================================================
     // END CONFIG
     // =========================================================
@@ -436,6 +617,24 @@
     const SIGNUP_URL = 'https://reunion-command-center.vercel.app/api/email-signup';
 
     document.addEventListener('DOMContentLoaded', () => {
+
+      // ---- Tabs ----
+      function showTab(name) {
+        if (name !== 'tour' && name !== 'merch') name = 'tour';
+        ['tour', 'merch'].forEach((t) => {
+          document.getElementById('panel-' + t).hidden = (t !== name);
+          const btn = document.getElementById('tabBtn-' + t);
+          btn.classList.toggle('active', t === name);
+          btn.setAttribute('aria-selected', t === name ? 'true' : 'false');
+        });
+        if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
+        window.scrollTo(0, 0);
+      }
+      document.querySelectorAll('.tab').forEach((b) =>
+        b.addEventListener('click', () => showTab(b.dataset.tab))
+      );
+      showTab(location.hash.replace('#', ''));
+      renderTour();
 
       if (DROP_LIVE) {
         document.getElementById('preDrop').style.display  = 'none';
@@ -454,6 +653,18 @@
         await submitSignup({ email, phone, source: 'reunion-landing-waitlist', btn, status });
       });
 
+      // ---- Tour alerts form ----
+      document.getElementById('tourForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email  = document.getElementById('tourEmailInput').value.trim();
+        const phone  = document.getElementById('tourPhoneInput').value.trim();
+        const zip    = document.getElementById('tourZipInput').value.trim();
+        const btn    = document.getElementById('tourSubmitBtn');
+        const status = document.getElementById('tourStatusMsg');
+        if (!email) return;
+        await submitSignup({ email, phone, zip, source: 'reunion-landing-tour', btn, status });
+      });
+
       // ---- Future drops form (live state) ----
       document.getElementById('futureForm').addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -467,7 +678,7 @@
     });
 
     // ---- Shared signup handler ----
-    async function submitSignup({ email, phone, source, btn, status }) {
+    async function submitSignup({ email, phone, zip, source, btn, status }) {
       btn.disabled    = true;
       btn.textContent = 'Adding...';
       status.className   = 'status-msg';
@@ -475,6 +686,7 @@
 
       const body = { email, source };
       if (phone) body.phone = phone;
+      if (zip) body.zip = zip;
 
       try {
         const res = await fetch(SIGNUP_URL, {
@@ -489,6 +701,9 @@
         status.textContent = 'Thank you, talk soon! <3';
         document.getElementById('emailInput') && (document.getElementById('emailInput').value = '');
         document.getElementById('futureEmailInput') && (document.getElementById('futureEmailInput').value = '');
+        document.getElementById('tourEmailInput') && (document.getElementById('tourEmailInput').value = '');
+        document.getElementById('tourPhoneInput') && (document.getElementById('tourPhoneInput').value = '');
+        document.getElementById('tourZipInput') && (document.getElementById('tourZipInput').value = '');
         btn.textContent = 'Done';
       } catch {
         status.className   = 'status-msg error';
@@ -496,6 +711,58 @@
         btn.disabled    = false;
         btn.textContent = btn.dataset.label || 'Join the List';
       }
+    }
+
+    // ---- Tour list ----
+    function renderTour() {
+      const list  = document.getElementById('tourList');
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const shows = TOUR_DATES
+        .map((s) => ({ ...s, d: new Date(s.date + 'T12:00:00') }))
+        .filter((s) => !isNaN(s.d) && s.d >= today)
+        .sort((a, b) => a.d - b.d);
+
+      list.textContent = '';
+
+      if (!shows.length) {
+        const p = document.createElement('p');
+        p.className = 'tour-empty';
+        p.textContent = 'Dates announced soon. Join the list below to be first to know.';
+        list.appendChild(p);
+        return;
+      }
+
+      const el = (tag, cls, text) => {
+        const n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text != null) n.textContent = text;
+        return n;
+      };
+
+      shows.forEach((s) => {
+        const row  = el('div', 'tour-row');
+        const date = el('div', 'tour-date');
+        date.appendChild(el('span', 'mon', s.d.toLocaleString('en-US', { month: 'short' })));
+        date.appendChild(el('span', 'day', String(s.d.getDate())));
+
+        const info = el('div');
+        info.appendChild(el('div', 'tour-city', s.city));
+        if (s.venue) info.appendChild(el('div', 'tour-venue', s.venue));
+
+        const soldOut = s.status === 'sold-out';
+        const btn = el('a', 'tour-btn' + (soldOut ? ' off' : ''), soldOut ? 'Sold Out' : 'Tickets');
+        if (!soldOut && /^https?:\/\//i.test(s.url || '')) {
+          btn.href   = s.url;
+          btn.target = '_blank';
+          btn.rel    = 'noopener noreferrer';
+        } else if (!soldOut) {
+          btn.className = 'tour-btn off';
+          btn.textContent = 'Soon';
+        }
+
+        row.append(date, info, btn);
+        list.appendChild(row);
+      });
     }
 
     // ---- Live Shopify product widget ----
