@@ -514,6 +514,7 @@
     .tv-btn[hidden] { display: none; }
 
     /* ---- Club CTA on the tour tab ---- */
+    body.no-club #tabBtn-club, body.no-club .club-cta { display: none; }
     .club-cta {
       width: 100%; max-width: 660px; margin: -14px 0 40px;
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -1149,6 +1150,7 @@
     ];
 
     // ---- FAN HUB (Rain Check Club) ----
+    const CLUB_LIVE = false;            // false hides the Club tab and the join banner; set true to bring it back
     const FAN_HUB_URL = 'https://reunion-command-center.vercel.app/api/fan-hub';
     const HUB_PITCH   = 'For the people who showed up in the rain.';
     const HUB_PERKS   = [               // bullets shown above the join form
@@ -1166,9 +1168,11 @@
     const SIGNUP_URL = 'https://reunion-command-center.vercel.app/api/email-signup';
 
     document.addEventListener('DOMContentLoaded', () => {
+      if (!CLUB_LIVE) document.body.classList.add('no-club');
 
       // ---- Tabs ----
       function showTab(name) {
+        if (name === 'club' && !CLUB_LIVE) name = 'tour';
         if (name !== 'tour' && name !== 'merch' && name !== 'club') name = 'tour';
         document.body.classList.toggle('theme-tour', name !== 'merch');
         if (name !== 'tour') { const tv = document.getElementById('tourVideo'); tv && tv.pause(); }
